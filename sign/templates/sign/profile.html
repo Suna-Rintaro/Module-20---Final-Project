@@ -1,0 +1,15 @@
+{% extends 'flatpages/default.html' %}
+
+{% block content %}
+<h2>Ваш профиль, {{user.username}}</h2>
+<div> Здесь может содержаться персональная информация для каждого пользователя </div>
+
+{% if is_not_author %}
+    <a href="{% url 'upgrade_to_author' %}" class="btn btn-primary">Стать автором</a>
+{% else %}
+    <p>Вы уже являетесь автором.</p>
+{% endif %}
+
+<p><a href="{% url 'account_logout' %}">Выйти из системы</a></p>
+
+{% endblock %}

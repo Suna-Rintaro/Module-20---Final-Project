@@ -1,0 +1,22 @@
+<!--  наследуемся от шаблона default.html, который мы создавали для flatpages -->
+{% extends 'flatpages/default.html' %}
+
+{% load custom_filters %}
+
+<!-- Название у нас будет Post -->
+{% block title %}
+Post
+{% endblock title %}
+
+<!-- В контенте на странице мы выводим сам пост, идентификатор которого был передан в url -->
+{% block content %}
+   <h1>Детальная информация о новости</h1>
+   <hr>
+       <table>
+           <tr><td>ID поста: {{ post.id }}</td></tr>
+           <tr><td>Заголовок: {{ post.title|censor }}</td></tr>
+           <tr><td>Дата публикации: {{ post.creation_time|date:"d.m.Y" }}</td></tr>
+           <tr><td>Полный текст: </td></tr>
+           <tr><td>{{ post.text|censor }}</td></tr>
+       </table>
+{% endblock content %}

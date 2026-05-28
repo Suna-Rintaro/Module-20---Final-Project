@@ -1,0 +1,56 @@
+<!--  наследуемся от шаблона default.html, который мы создавали для flatpages -->
+{% extends 'flatpages/default.html' %}
+
+{% load custom_filters %}
+
+<!-- Название у нас будет Posts -->
+{% block title %}
+Posts
+{% endblock title %}
+
+<!-- В контенте на странице мы выводим все посты -->
+{% block content %}
+   <h1>Все новости</h1>
+   <h3>Количество новостей: {{ posts|length }} шт.</h3>
+   <hr>
+       <table>
+           <tr>
+               <td>ID поста</td>
+               <td>Заголовок</td>
+               <td>Дата публикации</td>
+               <td>Начало текста</td>
+           </tr>
+
+           {% for post in posts %}
+           <tr>
+               <td>{{ post.id }}</td>
+               <td>{{ post.title|censor }}</td>
+               <td>{{ post.creation_time|date:"d.m.Y" }}</td>
+               <td>{{ post.text|truncatechars:20|censor }}</td>
+
+           </tr>
+           {% endfor %}
+       </table>
+   {# Добавляем пагинацию на страницу #}
+
+   {# Информация о предыдущих страницах #}
+   {% if page_obj.has_previous %}
+       <a href="?page=1">1</a>
+       {% if page_obj.previous_page_number != 1 %}
+           ...
+           <a href="?page={{ page_obj.previous_page_number }}">{{ page_obj.previous_page_number }}</a>
+       {% endif %}
+   {% endif %}
+
+   {# Информация о текущей странице #}
+   {{ page_obj.number }}
+
+   {# Информация о следующих страницах #}
+   {% if page_obj.has_next %}
+       <a href="?page={{ page_obj.next_page_number }}">{{ page_obj.next_page_number }}</a>
+       {% if paginator.num_pages != page_obj.next_page_number %}
+           ...
+           <a href="?page={{ page_obj.paginator.num_pages }}">{{ page_obj.paginator.num_pages }}</a>
+       {% endif %}
+   {% endif %}
+{% endblock content %}
